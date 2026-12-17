@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// base must match your GitHub repository name: '/<repo-name>/'
-export default defineConfig({ plugins: [react()], base: '/smart-weather-app/' })
+// Vercel serves from the root; GitHub Pages serves from /<repo-name>/
+const base = process.env.VERCEL ? '/' : '/smart-weather-app/'
+
+export default defineConfig({ plugins: [react()], base })
